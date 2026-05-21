@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NuTea — Ethical Loose Leaf Tea & Wholesome Snacks | Ireland</title>
+<meta name="description" content="Premium ethical loose leaf tea, nuts and wholesome snacks. Delivered across Ireland and the EU.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#080808;
+  --black2:#0f0f0f;
+  --black3:#161616;
+  --black4:#1e1e1e;
+  --black5:#2a2a2a;
+  --gold:#b8973a;
+  --gold2:#d4af5a;
+  --gold3:#e8cc7e;
+  --white:#ffffff;
+  --gray1:#f5f5f5;
+  --gray2:#e0e0e0;
+  --gray3:#a0a0a0;
+  --gray4:#606060;
+  --border:#2a2a2a;
+  --borderg:rgba(184,151,58,0.2);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.6;font-weight:300}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:rgba(8,8,8,0.92);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  height:68px;
+  display:flex;align-items:center;
+  padding:0 4rem;
+  justify-content:space-between;
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--white);text-decoration:none;
+}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:2.5rem;list-style:none}
+.nav-links a{
+  color:var(--gray3);text-decoration:none;
+  font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
+  font-weight:400;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-actions{display:flex;align-items:center;gap:1.5rem}
+.nav-cart{
+  font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--gray3);cursor:pointer;transition:color 0.2s;background:none;border:none;
+}
+.nav-cart:hover{color:var(--gold)}
+.nav-cta{
+  background:var(--gold);color:var(--black);
+  border:none;padding:0.5rem 1.4rem;
+  font-family:'Inter',sans-serif;
+  font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;
+  font-weight:500;cursor:pointer;transition:all 0.25s;
+  text-decoration:none;display:inline-block;
+}
+.nav-cta:hover{background:var(--gold3)}
+.drop{position:relative}
+.dm{
+  display:none;position:absolute;top:calc(100% + 1px);left:0;
+  background:var(--black2);
+  border:1px solid var(--border);
+  border-top:1px solid var(--borderg);
+  min-width:170px;padding:0.6rem 0;
+}
+.drop:hover .dm{display:block}
+.dm a{
+  display:block;padding:0.55rem 1.3rem;
+  color:var(--gray3);font-size:0.7rem;
+  letter-spacing:0.12em;text-transform:uppercase;
+  transition:all 0.15s;
+}
+.dm a:hover{color:var(--gold);padding-left:1.6rem}
+.hb-btn{display:none;background:none;border:none;color:var(--white);font-size:1.2rem;cursor:pointer}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:0 4rem;
+  padding-top:68px;
+  gap:4rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;
+  top:-20%;right:-5%;
+  width:55%;height:130%;
+  background:url('https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/177-4-standard.jpg') center/cover no-repeat;
+  opacity:0.18;
+  mask-image:linear-gradient(to left, rgba(0,0,0,0.6) 0%, transparent 70%);
+  -webkit-mask-image:linear-gradient(to left, rgba(0,0,0,0.6) 0%, transparent 70%);
+}
+.hero-left{position:relative;z-index:1;max-width:520px}
+.hero-tag{
+  font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2rem;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.hero-tag::before{content:'';width:30px;height:1px;background:var(--gold);display:inline-block}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,5vw,4.5rem);
+  font-weight:700;line-height:1.0;
+  color:var(--white);
+  margin-bottom:1.6rem;
+  letter-spacing:-0.01em;
+}
+.hero h1 em{
+  font-style:italic;color:var(--gold);
+  font-weight:400;
+}
+.hero p{
+  font-size:0.9rem;color:var(--gray3);
+  line-height:1.85;max-width:400px;
+  margin-bottom:2.5rem;font-weight:300;
+}
+.hero-btns{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.btn-gold{
+  background:var(--gold);color:var(--black);
+  border:none;padding:0.9rem 2.2rem;
+  font-family:'Inter',sans-serif;font-size:0.72rem;
+  letter-spacing:0.16em;text-transform:uppercase;
+  font-weight:500;cursor:pointer;transition:all 0.25s;
+  text-decoration:none;display:inline-block;
+}
+.btn-gold:hover{background:var(--gold3)}
+.btn-ghost{
+  background:transparent;color:var(--gray3);
+  border:1px solid var(--border);
+  padding:0.9rem 2.2rem;
+  font-family:'Inter',sans-serif;font-size:0.72rem;
+  letter-spacing:0.16em;text-transform:uppercase;
+  font-weight:400;cursor:pointer;transition:all 0.25s;
+  text-decoration:none;display:inline-block;
+}
+.btn-ghost:hover{border-color:var(--gray3);color:var(--white)}
+.hero-stats{
+  display:flex;gap:2.5rem;margin-top:3.5rem;
+  padding-top:2.5rem;
+  border-top:1px solid var(--border);
+}
+.hstat strong{
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;font-weight:700;
+  color:var(--white);line-height:1;
+}
+.hstat span{
+  font-size:0.65rem;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--gray4);
+  margin-top:0.3rem;display:block;
+}
+.hero-right{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:flex-end;
+}
+.hero-img-wrap{
+  position:relative;
+  width:460px;height:560px;
+}
+.hero-img-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;
+}
+.hero-img-label{
+  position:absolute;bottom:2rem;left:-2rem;
+  background:var(--black);
+  border:1px solid var(--borderg);
+  padding:1.2rem 1.5rem;
+  min-width:200px;
+}
+.hil-tag{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem}
+.hil-text{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--white)}
+
+/* ── MARQUEE ── */
+.marquee{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:1rem 0;overflow:hidden;
+  background:var(--black2);
+}
+.mq-track{
+  display:flex;gap:4rem;white-space:nowrap;
+  animation:mq 30s linear infinite;
+}
+.mq-track span{
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gray4);
+}
+.mq-track span.gold{color:var(--gold);font-weight:400}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+section{padding:6rem 4rem}
+.sec-inner{max-width:1280px;margin:0 auto}
+.sec-eyebrow{
+  font-size:0.62rem;letter-spacing:0.26em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.sec-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold)}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,3.5vw,3rem);
+  font-weight:700;color:var(--white);
+  line-height:1.1;letter-spacing:-0.01em;
+}
+.sec-title em{font-style:italic;color:var(--gold);font-weight:400}
+.sec-sub{
+  color:var(--gray4);font-size:0.88rem;
+  line-height:1.85;max-width:480px;
+  margin-top:1rem;font-weight:300;
+}
+
+/* ── SHOP SECTION ── */
+.shop-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:2.5rem;flex-wrap:wrap;gap:1.5rem;
+}
+.filter-row{
+  display:flex;gap:0;
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+.f-btn{
+  background:transparent;color:var(--gray4);
+  border:none;border-right:1px solid var(--border);
+  padding:0.55rem 1.1rem;
+  font-family:'Inter',sans-serif;font-size:0.65rem;
+  letter-spacing:0.14em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.2s;white-space:nowrap;
+}
+.f-btn:last-child{border-right:none}
+.f-btn:hover{color:var(--white);background:var(--black4)}
+.f-btn.active{background:var(--gold);color:var(--black);font-weight:500}
+
+/* ── PRODUCT GRID ── */
+.pgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.pc{
+  background:var(--black);
+  display:flex;flex-direction:column;
+  position:relative;
+  transition:background 0.3s;
+  cursor:pointer;
+}
+.pc:hover{background:var(--black3)}
+.pc-img-wrap{
+  position:relative;overflow:hidden;
+  aspect-ratio:1;
+}
+.pc-img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;
+  transition:transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+  filter:grayscale(15%);
+}
+.pc:hover .pc-img{transform:scale(1.04);filter:grayscale(0)}
+.pc-badge{
+  position:absolute;top:0;left:0;
+  background:var(--gold);color:var(--black);
+  font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;
+  padding:0.28rem 0.7rem;font-weight:500;
+}
+.pc-badge.oos{background:#1a1a1a;color:var(--gray4);border-bottom:1px solid var(--border);border-right:1px solid var(--border)}
+.pc-body{padding:1.3rem;flex:1;display:flex;flex-direction:column}
+.pc-cat{
+  font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.4rem;
+}
+.pc-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem;font-weight:400;
+  color:var(--white);line-height:1.25;
+  margin-bottom:0.9rem;
+}
+.pc-vars{display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.5rem}
+.pv{
+  border:1px solid var(--border);
+  color:var(--gray4);font-size:0.65rem;
+  padding:0.22rem 0.6rem;cursor:pointer;
+  transition:all 0.15s;letter-spacing:0.06em;
+}
+.pv:hover,.pv.active{border-color:var(--gold);color:var(--gold)}
+.pv.unavail{opacity:0.3;cursor:not-allowed}
+.pc-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:auto;padding-top:1rem;
+  border-top:1px solid var(--border);
+}
+.pc-price{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;color:var(--white);
+}
+.btn-add{
+  background:transparent;border:1px solid var(--border);
+  color:var(--gray4);padding:0.4rem 0.9rem;
+  font-family:'Inter',sans-serif;font-size:0.62rem;
+  letter-spacing:0.12em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.2s;
+}
+.btn-add:hover{border-color:var(--gold);color:var(--gold)}
+.btn-add.added{border-color:var(--gold);color:var(--gold);background:rgba(184,151,58,0.08)}
+.btn-add.oos{opacity:0.3;cursor:not-allowed}
+
+/* LOAD MORE */
+.load-wrap{
+  display:flex;justify-content:center;
+  align-items:center;gap:1.5rem;
+  margin-top:3rem;
+  padding-top:3rem;
+  border-top:1px solid var(--border);
+}
+.load-line{flex:1;height:1px;background:var(--border);max-width:200px}
+.btn-load{
+  background:transparent;border:1px solid var(--border);
+  color:var(--gray4);padding:0.75rem 2rem;
+  font-family:'Inter',sans-serif;font-size:0.68rem;
+  letter-spacing:0.16em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.25s;
+}
+.btn-load:hover{border-color:var(--white);color:var(--white)}
+
+/* ── CATEGORIES ── */
+.cat-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);
+  margin-top:3rem;
+}
+.cat-item{
+  background:var(--black);
+  padding:2rem 1rem;text-align:center;
+  cursor:pointer;transition:background 0.2s;
+  text-decoration:none;display:block;
+}
+.cat-item:hover{background:var(--black4)}
+.cat-item.active-cat{background:var(--black3);border-bottom:2px solid var(--gold)}
+.cat-icon{font-size:1.4rem;display:block;margin-bottom:0.6rem;filter:grayscale(30%)}
+.cat-label{
+  font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--gray4);transition:color 0.2s;
+}
+.cat-item:hover .cat-label,.cat-item.active-cat .cat-label{color:var(--gold)}
+
+/* ── MISSION ── */
+.mission-wrap{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+.mission-img{
+  position:relative;overflow:hidden;
+}
+.mission-img img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;min-height:500px;
+  filter:grayscale(25%) brightness(0.75);
+}
+.mission-text{
+  padding:4rem;background:var(--black2);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.mission-text p{
+  color:var(--gray4);font-size:0.88rem;
+  line-height:1.9;margin-bottom:1.2rem;font-weight:300;
+}
+.mission-stats{
+  display:flex;gap:2.5rem;
+  margin-top:2.5rem;padding-top:2.5rem;
+  border-top:1px solid var(--border);flex-wrap:wrap;
+}
+.mstat strong{
+  display:block;font-family:'Playfair Display',serif;
+  font-size:2.2rem;color:var(--gold);line-height:1;
+}
+.mstat span{
+  font-size:0.6rem;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--gray4);
+  margin-top:0.3rem;display:block;
+}
+
+/* ── DELIVERY ── */
+.del-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);
+  margin-top:3.5rem;
+}
+.del-item{
+  background:var(--black2);
+  padding:2.5rem 2rem;
+}
+.del-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.5rem;font-weight:700;
+  color:var(--gold);line-height:1;
+  margin-bottom:0.8rem;
+}
+.del-label{
+  font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--white);margin-bottom:0.4rem;
+}
+.del-desc{font-size:0.8rem;color:var(--gray4);line-height:1.6;font-weight:300}
+
+/* ── CONTACT ── */
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;border:1px solid var(--border);overflow:hidden;
+}
+.contact-left{padding:4rem;background:var(--black2)}
+.contact-right{padding:4rem;background:var(--black3);border-left:1px solid var(--border)}
+.contact-items{display:flex;flex-direction:column;gap:0;margin-top:2rem}
+.ci{
+  display:flex;align-items:flex-start;gap:1.2rem;
+  padding:1.5rem 0;
+  border-bottom:1px solid var(--border);
+}
+.ci:first-child{border-top:1px solid var(--border)}
+.ci-icon{
+  width:36px;height:36px;
+  border:1px solid var(--borderg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;flex-shrink:0;
+  color:var(--gold);
+}
+.ci-lbl{font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gray4);margin-bottom:0.3rem}
+.ci-val{color:var(--white);font-size:0.88rem}
+.ci-val a{color:var(--white);text-decoration:none;transition:color 0.2s}
+.ci-val a:hover{color:var(--gold)}
+.socials{display:flex;gap:0.6rem;margin-top:2rem}
+.soc{
+  width:36px;height:36px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gray4);text-decoration:none;font-size:0.8rem;
+  transition:all 0.2s;
+}
+.soc:hover{border-color:var(--gold);color:var(--gold)}
+.fg{margin-bottom:1.3rem}
+.fg label{
+  display:block;font-size:0.6rem;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--gray4);margin-bottom:0.5rem;
+}
+.fg input,.fg textarea,.fg select{
+  width:100%;background:var(--black);
+  border:1px solid var(--border);color:var(--white);
+  padding:0.75rem 1rem;font-family:'Inter',sans-serif;
+  font-size:0.85rem;font-weight:300;outline:none;
+  transition:border-color 0.2s;
+}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--gold)}
+.fg textarea{height:110px;resize:vertical}
+.fg select option{background:var(--black3)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--black);
+  border-top:1px solid var(--border);
+  padding:4rem 4rem 2rem;
+}
+.foot-inner{max-width:1280px;margin:0 auto}
+.foot-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;
+  gap:3rem;padding-bottom:3rem;
+  border-bottom:1px solid var(--border);margin-bottom:1.5rem;
+}
+.foot-brand p{
+  font-size:0.83rem;color:var(--gray4);
+  line-height:1.75;max-width:230px;
+  margin-top:0.8rem;font-weight:300;
+}
+.foot-col h4{
+  font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.3rem;
+}
+.foot-col ul{list-style:none}
+.foot-col ul li{margin-bottom:0.65rem}
+.foot-col ul li a{
+  color:var(--gray4);text-decoration:none;
+  font-size:0.82rem;transition:color 0.2s;font-weight:300;
+}
+.foot-col ul li a:hover{color:var(--white)}
+.foot-bottom{
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.foot-copy{font-size:0.72rem;color:var(--gray4);letter-spacing:0.04em}
+.foot-copy strong{color:var(--gray2);font-weight:400}
+.foot-links{display:flex;gap:1.5rem}
+.foot-links a{font-size:0.68rem;color:var(--gray4);text-decoration:none;letter-spacing:0.08em}
+.foot-links a:hover{color:var(--white)}
+
+/* ── COOKIE ── */
+.cookie{
+  position:fixed;bottom:1.5rem;left:1.5rem;
+  background:var(--black2);
+  border:1px solid var(--border);
+  padding:1.2rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1.5rem;z-index:9999;max-width:580px;
+  opacity:0;transform:translateY(16px);
+  transition:all 0.4s;flex-wrap:wrap;
+}
+.cookie.show{opacity:1;transform:translateY(0)}
+.cookie-txt{font-size:0.78rem;color:var(--gray4);flex:1;line-height:1.6}
+.cookie-txt a{color:var(--gold)}
+.cookie-btns{display:flex;gap:0.7rem}
+.c-acc{background:var(--gold);color:var(--black);border:none;padding:0.5rem 1.2rem;font-family:'Inter',sans-serif;font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;font-weight:500}
+.c-dec{background:transparent;color:var(--gray4);border:1px solid var(--border);padding:0.5rem 1.2rem;font-family:'Inter',sans-serif;font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer}
+
+/* ── NO RESULTS ── */
+.no-res{
+  grid-column:1/-1;
+  text-align:center;padding:4rem;
+  color:var(--gray4);font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;
+}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  .hb-btn{display:block}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:fixed;top:68px;left:0;right:0;
+    background:var(--black2);padding:2rem 1.5rem;
+    gap:1.8rem;border-bottom:1px solid var(--border);z-index:998;
+  }
+  section{padding:4rem 1.5rem}
+  .hero{grid-template-columns:1fr;padding:5rem 1.5rem 3rem;min-height:auto}
+  .hero-right{display:none}
+  .hero::before{display:none}
+  .mission-wrap,.contact-grid{grid-template-columns:1fr}
+  .del-grid{grid-template-columns:1fr 1fr}
+  .cat-grid{grid-template-columns:repeat(4,1fr)}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:1/-1}
+  footer{padding:3rem 1.5rem 1.5rem}
+  .filter-row{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">NU<span>TEA</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li class="drop">
+      <a href="#shop">Store ▾</a>
+      <div class="dm">
+        <a href="#shop" onclick="filterCat('Tea')">Tea</a>
+        <a href="#shop" onclick="filterCat('Nuts')">Nuts</a>
+        <a href="#shop" onclick="filterCat('Dry Fruits')">Dry Fruits</a>
+        <a href="#shop" onclick="filterCat('Seeds')">Seeds</a>
+        <a href="#shop" onclick="filterCat('Pastille')">Pastille</a>
+      </div>
+    </li>
+    <li><a href="#shop" onclick="filterCat('Gifts & Sets')">Gifts &amp; Sets</a></li>
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://www.nuteafarms.com" target="_blank" style="color:var(--gold)">Nutea Farms</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-cart" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Bag (<span id="cartCount">0</span>)</button>
+    <a href="#shop" class="nav-cta">Shop Now</a>
+    <button class="hb-btn" id="hbBtn">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Established in Ireland</div>
+    <h1>Ethical.<br>Wholesome.<br><em>Energy.</em></h1>
+    <p>Premium loose leaf tea, wholesome nuts and sugar-free snacks — sourced with integrity and delivered fast across Ireland and the EU.</p>
+    <div class="hero-btns">
+      <a href="#shop" class="btn-gold">Explore the Store</a>
+      <a href="#mission" class="btn-ghost">Our Mission</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><strong>114</strong><span>Products</span></div>
+      <div class="hstat"><strong>100%</strong><span>Ethical</span></div>
+      <div class="hstat"><strong>EU</strong><span>Delivery</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/177-4-standard.jpg" alt="NuTea Premium Tea">
+      <div class="hero-img-label">
+        <div class="hil-tag">Featured</div>
+        <div class="hil-text">Loose Leaf Tea Collection</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="mq-track">
+    <span class="gold">Ethical Sourcing</span><span>·</span>
+    <span>Loose Leaf Tea</span><span>·</span>
+    <span class="gold">Wholesome Nuts</span><span>·</span>
+    <span>Dry Fruits</span><span>·</span>
+    <span class="gold">Sugar-Free Snacks</span><span>·</span>
+    <span>Fast Ireland Delivery</span><span>·</span>
+    <span class="gold">EU Shipping</span><span>·</span>
+    <span>Clean Energy</span><span>·</span>
+    <span class="gold">Gift Sets</span><span>·</span>
+    <span>Seeds & Pastille</span><span>·</span>
+    <span class="gold">Ethical Sourcing</span><span>·</span>
+    <span>Loose Leaf Tea</span><span>·</span>
+    <span class="gold">Wholesome Nuts</span><span>·</span>
+    <span>Dry Fruits</span><span>·</span>
+    <span class="gold">Sugar-Free Snacks</span><span>·</span>
+    <span>Fast Ireland Delivery</span><span>·</span>
+    <span class="gold">EU Shipping</span><span>·</span>
+    <span>Clean Energy</span><span>·</span>
+    <span class="gold">Gift Sets</span><span>·</span>
+    <span>Seeds & Pastille</span><span>·</span>
+  </div>
+</div>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="sec-inner">
+    <div class="shop-header">
+      <div>
+        <div class="sec-eyebrow">The Collection</div>
+        <h2 class="sec-title">Shop <em>NuTea</em></h2>
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button class="f-btn active" onclick="filterCat('All')">All</button>
+        <button class="f-btn" onclick="filterCat('Tea')">Tea</button>
+        <button class="f-btn" onclick="filterCat('Nuts')">Nuts</button>
+        <button class="f-btn" onclick="filterCat('Dry Fruits')">Dry Fruits</button>
+        <button class="f-btn" onclick="filterCat('Seeds')">Seeds</button>
+        <button class="f-btn" onclick="filterCat('Pastille')">Pastille</button>
+        <button class="f-btn" onclick="filterCat('Gifts & Sets')">Gifts</button>
+        <button class="f-btn" onclick="filterCat('instock')" style="border-right:none">In Stock</button>
+      </div>
+    </div>
+
+    <!-- CATEGORY ICONS -->
+    <div class="cat-grid" id="catGrid">
+      <a class="cat-item active-cat" href="#shop" onclick="filterCat('All')"><span class="cat-icon">🛒</span><div class="cat-label">All</div></a>
+      <a class="cat-item" href="#shop" onclick="filterCat('Tea')"><span class="cat-icon">🍵</span><div class="cat-label">Tea</div></a>
+      <a class="cat-item" href="#shop" onclick="filterCat('Nuts')"><span class="cat-icon">🥜</span><div class="cat-label">Nuts</div></a>
+      <a class="cat-item" href="#shop" onclick="filterCat('Dry Fruits')"><span class="cat-icon">🍇</span><div class="cat-label">Dry Fruits</div></a>
+      <a class="cat-item" href="#shop" onclick="filterCat('Seeds')"><span class="cat-icon">🌱</span><div class="cat-label">Seeds</div></a>
+      <a class="cat-item" href="#shop" onclick="filterCat('Pastille')"><span class="cat-icon">🍬</span><div class="cat-label">Pastille</div></a>
+      <a class="cat-item" href="#shop" onclick="filterCat('Gifts & Sets')"><span class="cat-icon">🎁</span><div class="cat-label">Gifts</div></a>
+    </div>
+
+    <div style="margin-top:1px">
+      <div class="pgrid" id="pgrid"></div>
+    </div>
+
+    <div class="load-wrap" id="loadWrap">
+      <div class="load-line"></div>
+      <button class="btn-load" onclick="loadMore()">Load More</button>
+      <div class="load-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission" style="padding:0 4rem;padding-bottom:6rem">
+  <div class="sec-inner">
+    <div class="mission-wrap">
+      <div class="mission-img">
+        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=800&q=85&fit=crop" alt="Ethical tea sourcing">
+      </div>
+      <div class="mission-text">
+        <div class="sec-eyebrow">Our Mission &amp; Ethics</div>
+        <h2 class="sec-title">Sourced<br>with <em>Integrity</em></h2>
+        <p style="margin-top:1.5rem">We believe clean energy should not come at the cost of people or the planet. Every product we carry is sourced with full transparency — fair to farmers, honest to customers.</p>
+        <p>From loose leaf teas to wholesome nuts and sugar-free snacks, everything is chosen for quality, integrity and taste.</p>
+        <p>NuTea is proud to serve customers across Ireland and the EU — fast delivery, fresh products, and a brand you can trust.</p>
+        <div class="mission-stats">
+          <div class="mstat"><strong>100%</strong><span>Ethical</span></div>
+          <div class="mstat"><strong>114</strong><span>Products</span></div>
+          <div class="mstat"><strong>EU</strong><span>Wide</span></div>
+        </div>
+        <div style="margin-top:2.5rem">
+          <a href="#shop" class="btn-gold">Shop the Collection</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section id="delivery" style="background:var(--black2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">Delivery Info</div>
+    <h2 class="sec-title">Fast Delivery Across <em>Ireland &amp; EU</em></h2>
+    <div class="del-grid">
+      <div class="del-item">
+        <div class="del-num">24h</div>
+        <div class="del-label">Ireland Dispatch</div>
+        <div class="del-desc">Orders placed before noon dispatched the same day across Ireland</div>
+      </div>
+      <div class="del-item" style="border-left:1px solid var(--border)">
+        <div class="del-num">EU</div>
+        <div class="del-label">Wide Shipping</div>
+        <div class="del-desc">Delivery available to all EU member states with tracked shipping</div>
+      </div>
+      <div class="del-item" style="border-left:1px solid var(--border)">
+        <div class="del-num">Free</div>
+        <div class="del-label">On Qualifying Orders</div>
+        <div class="del-desc">Free delivery on orders that meet our minimum threshold</div>
+      </div>
+      <div class="del-item" style="border-left:1px solid var(--border)">
+        <div class="del-num">📦</div>
+        <div class="del-label">Fully Tracked</div>
+        <div class="del-desc">Every parcel dispatched with full tracking information</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">Get in Touch</div>
+    <h2 class="sec-title" style="margin-bottom:2.5rem">Contact <em>NuTea</em></h2>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p class="sec-sub">For orders, wholesale enquiries or anything else — WhatsApp is the fastest way to reach us.</p>
+        <div class="contact-items">
+          <div class="ci">
+            <div class="ci-icon">📲</div>
+            <div><div class="ci-lbl">WhatsApp</div><div class="ci-val"><a href="https://api.whatsapp.com/send?phone=353873718587" target="_blank">+353 87 371 8587</a></div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">✉️</div>
+            <div><div class="ci-lbl">Email</div><div class="ci-val"><a href="mailto:info@nutea.eu">info@nutea.eu</a></div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">📍</div>
+            <div><div class="ci-lbl">Based In</div><div class="ci-val">Ireland</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">🕐</div>
+            <div><div class="ci-lbl">Response Time</div><div class="ci-val">Usually within a few hours</div></div>
+          </div>
+        </div>
+        <div class="socials">
+          <a class="soc" href="https://instagram.com/nutea.eu" target="_blank">IG</a>
+          <a class="soc" href="https://facebook.com/nutea.eu" target="_blank">FB</a>
+          <a class="soc" href="https://api.whatsapp.com/send?phone=353873718587" target="_blank">WA</a>
+          <a class="soc" href="https://t.me/@kulbirbajwa" target="_blank">TG</a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--white);font-weight:400;margin-bottom:2rem">Send a Message</h3>
+        <div class="fg"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="fg"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="fg"><label>Subject</label>
+          <select><option>General Enquiry</option><option>Order Question</option><option>Wholesale</option><option>Gift Order</option></select>
+        </div>
+        <div class="fg"><label>Message</label><textarea placeholder="Your message..."></textarea></div>
+        <button class="btn-gold" style="width:100%">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="#">NU<span>TEA</span></a>
+        <p>Delivering ethical teas &amp; wholesome snacks. Clean energy, delivered across Ireland and the EU.</p>
+        <div class="socials" style="margin-top:1.2rem">
+          <a class="soc" href="https://instagram.com/nutea.eu" target="_blank">IG</a>
+          <a class="soc" href="https://facebook.com/nutea.eu" target="_blank">FB</a>
+          <a class="soc" href="https://api.whatsapp.com/send?phone=353873718587" target="_blank">WA</a>
+          <a class="soc" href="https://t.me/@kulbirbajwa" target="_blank">TG</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Store</h4>
+        <ul>
+          <li><a href="#shop" onclick="filterCat('Tea')">Tea</a></li>
+          <li><a href="#shop" onclick="filterCat('Nuts')">Nuts</a></li>
+          <li><a href="#shop" onclick="filterCat('Dry Fruits')">Dry Fruits</a></li>
+          <li><a href="#shop" onclick="filterCat('Seeds')">Seeds</a></li>
+          <li><a href="#shop" onclick="filterCat('Pastille')">Pastille</a></li>
+          <li><a href="#shop" onclick="filterCat('Gifts & Sets')">Gifts &amp; Sets</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#mission">Our Mission</a></li>
+          <li><a href="#delivery">Delivery</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="https://www.nuteafarms.com" target="_blank">Nutea Farms</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://api.whatsapp.com/send?phone=353873718587">+353 87 371 8587</a></li>
+          <li><a href="mailto:info@nutea.eu">info@nutea.eu</a></li>
+          <li><a href="#">Ireland</a></li>
+          <li style="margin-top:0.8rem"><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-copy"><strong>© 2026 NuTea.eu. All Rights Reserved.</strong> &nbsp;Ethical Loose Leaf Tea · Ireland</div>
+      <div class="foot-links">
+        <a href="/terms-and-conditions">Terms</a>
+        <a href="/privacy-policy">Privacy</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- COOKIE -->
+<div class="cookie" id="cookie">
+  <div class="cookie-txt">We use cookies to improve your experience. <a href="/privacy-policy">Privacy Policy</a></div>
+  <div class="cookie-btns">
+    <button class="c-acc" onclick="ck(1)">Accept</button>
+    <button class="c-dec" onclick="ck(0)">Decline</button>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [{"id": 17161155, "name": "12 Vials: Warm Comfort Tea Journey", "category": "Gifts & Sets", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/215-2-standard.jpg", "variants": [{"size": "", "price": 20.0, "available": true}], "in_stock": true, "min_price": 20.0, "link": "https://www.nutea.eu/product/17161155/12-vials-warm-comfort-tea-journey", "desc": "This set combines complex herbal, black, and green tea blends to offer a perfect harmony of comfort "}, {"id": 20643128, "name": "8 Vials \"Light Rest\" Moment Set", "category": "Gifts & Sets", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/215-5-standard.jpg", "variants": [{"size": "", "price": 17.0, "available": true}], "in_stock": true, "min_price": 17.0, "link": "https://www.nutea.eu/product/20643128/8-vials-light-rest-moment-set", "desc": "This collection focuses on aromatic, soothing, and healing blends, featuring the following exquisite"}, {"id": 16969841, "name": "Little Explorers Fruit Chews", "category": "Gifts & Sets", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/318-3-standard.jpg", "variants": [{"size": "50 g", "price": 3.2, "available": true}, {"size": "100 g", "price": 6.2, "available": true}], "in_stock": true, "min_price": 3.2, "link": "https://www.nutea.eu/product/16969841/little-explorers-fruit-chews", "desc": "Unlock a world of pure, delicious, and healthy treats for your child with NuTea&#39;s Little Explorers F"}, {"id": 20577752, "name": "Black Masala Tea Spices and Herbs", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/84af203c2c62c6becb61-standard.jpg", "variants": [{"size": "100g", "price": 3.5, "available": true}, {"size": "200g", "price": 6.8, "available": true}], "in_stock": true, "min_price": 3.5, "link": "https://www.nutea.eu/product/20577752/black-masala-tea-spices-and-herbs", "desc": "Ignite your senses with NuTea’s authentic Black Masala Tea. With deep roots in Indian tradition, thi"}, {"id": 17016924, "name": "Black Tea Bergamot", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/194-standard.jpg", "variants": [{"size": "100g", "price": 4.0, "available": true}, {"size": "200g", "price": 7.8, "available": true}], "in_stock": true, "min_price": 4.0, "link": "https://www.nutea.eu/product/17016924/black-tea-bergamot", "desc": "Black Tea with Bergamot, also known as Earl Grey Tea, is a classic and aromatic blend that combines "}, {"id": 16991856, "name": "Black Tea Daughter of Cleopatra", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/189-standard.jpg", "variants": [{"size": "100g", "price": 3.7, "available": true}, {"size": "200g", "price": 7.0, "available": true}], "in_stock": true, "min_price": 3.7, "link": "https://www.nutea.eu/product/16991856/black-tea-daughter-of-cleopatra", "desc": "Black Tea &quot;Daughter of Cleopatra&quot; is a luxurious blend inspired by the elegance and sophistication o"}, {"id": 17016883, "name": "Black Tea Emperor’s Choice", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/187-standard.jpg", "variants": [{"size": "100g", "price": 3.5, "available": true}, {"size": "200g", "price": 6.8, "available": true}], "in_stock": true, "min_price": 3.5, "link": "https://www.nutea.eu/product/17016883/black-tea-emperor-s-choice", "desc": "Black Tea &quot;Emperor’s Choice&quot; is a luxurious and bold tea blend that combines the richness of premium"}, {"id": 20577216, "name": "Black Tea Feast of Flavours", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/323-standard.jpg", "variants": [{"size": "100g", "price": 3.4, "available": true}, {"size": "200g", "price": 6.5, "available": true}], "in_stock": true, "min_price": 3.4, "link": "https://www.nutea.eu/product/20577216/black-tea-feast-of-flavours", "desc": "Indulge in an extraordinary sensory experience with NuTea’s Black Tea ‘A Feast of Flavours.’ This ex"}, {"id": 16991802, "name": "Black Tea Melon and Candied Fruit", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/329-standard.jpg", "variants": [{"size": "100g", "price": 3.7, "available": true}, {"size": "200g", "price": 7.0, "available": true}], "in_stock": true, "min_price": 3.7, "link": "https://www.nutea.eu/product/16991802/black-tea-melon-and-candied-fruit", "desc": "Black Tea with Melon and Candied Fruit is a delightful blend that combines the bold, robust flavor o"}, {"id": 17016766, "name": "Black Tea Thyme and Mint", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/182-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": true}, {"size": "200g", "price": 5.8, "available": true}], "in_stock": true, "min_price": 3.0, "link": "https://www.nutea.eu/product/17016766/black-tea-thyme-and-mint", "desc": "Black Tea with Thyme and Mint is a refreshing and aromatic blend that combines the bold flavor of pr"}, {"id": 20577807, "name": "Black Tea Wednesday", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/05d7350cc594475af1ba-standard.jpg", "variants": [{"size": "100g", "price": 3.8, "available": true}, {"size": "200g", "price": 7.5, "available": true}], "in_stock": true, "min_price": 3.8, "link": "https://www.nutea.eu/product/20577807/black-tea-wednesday", "desc": "Escape the everyday hustle and enjoy a moment of magic with NuTea’s Black Tea &quot;Wednesday.&quot; More than"}, {"id": 20577850, "name": "Black Tea Winter Cherry", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/b4483aa7bcf1072889ab-standard.jpg", "variants": [{"size": "100g", "price": 3.4, "available": true}, {"size": "200g", "price": 6.8, "available": true}], "in_stock": true, "min_price": 3.4, "link": "https://www.nutea.eu/product/20577850/black-tea-winter-cherry", "desc": "Embrace the cozy warmth of the season with NuTea’s Black Tea ‘Winter Cherry.’ This luxurious blend i"}, {"id": 16991939, "name": "Black and Green Tea Apricot and Mango", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/192-1002-standard.jpg", "variants": [{"size": "100g", "price": 3.5, "available": true}, {"size": "200g", "price": 6.8, "available": true}], "in_stock": true, "min_price": 3.5, "link": "https://www.nutea.eu/product/16991939/black-and-green-tea-apricot-and-mango", "desc": "Black and Green Tea &quot;1002 Nights&quot; is a luxurious blend inspired by the enchanting tales of the Arabi"}, {"id": 20577028, "name": "Blooming Tea Flower Mix", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/331-standard.jpg", "variants": [{"size": "100g", "price": 10.0, "available": true}], "in_stock": true, "min_price": 10.0, "link": "https://www.nutea.eu/product/20577028/blooming-tea-flower-mix", "desc": "Introduce a moment of breathtaking beauty and wholesome ritual with our Flower Mix Set of Knitted Te"}, {"id": 16906034, "name": "Blue Tea Taiwanese Anchan", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/202-standard.jpg", "variants": [{"size": "250g", "price": 6.0, "available": true}], "in_stock": true, "min_price": 6.0, "link": "https://www.nutea.eu/product/16906034/blue-tea-taiwanese-anchan", "desc": "Blue Tea &quot;Taiwanese Anchan&quot;, also known as Butterfly Pea Flower Tea, is an exotic and vibrant herbal"}, {"id": 16906006, "name": "Buckwheat Tea Ku Qiao", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/203-standard.jpg", "variants": [{"size": "100g", "price": 3.8, "available": true}, {"size": "200g", "price": 7.6, "available": true}], "in_stock": true, "min_price": 3.8, "link": "https://www.nutea.eu/product/16906006/buckwheat-tea-ku-qiao", "desc": "Ku Qiao, also known as Buckwheat Tea, is a wholesome and caffeine-free beverage made from roasted bu"}, {"id": 16991878, "name": "Fruit Tea Red Dragon", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/188-standard.jpg", "variants": [{"size": "100g", "price": 3.5, "available": true}, {"size": "200g", "price": 6.8, "available": true}], "in_stock": true, "min_price": 3.5, "link": "https://www.nutea.eu/product/16991878/fruit-tea-red-dragon", "desc": "Fruit Tea &quot;Red Dragon&quot; is an exotic and bold blend of carefully selected dried fruits, berries, and "}, {"id": 20577110, "name": "Fruit Tea Tropical Journey", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/4c8b5866c52312fe208e-standard.jpg", "variants": [{"size": "100g", "price": 3.3, "available": true}, {"size": "200g", "price": 6.5, "available": true}], "in_stock": true, "min_price": 3.3, "link": "https://www.nutea.eu/product/20577110/fruit-tea-tropical-journey", "desc": "Embark on a sensory escape with NuTea’s Fruit Tea Tropical Journey. This vibrant, naturally caffeine"}, {"id": 20578016, "name": "Fruit and Herbal Tea Berry Blossom", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/199-standard.jpg", "variants": [{"size": "100g", "price": 3.5, "available": true}, {"size": "200g", "price": 6.7, "available": true}], "in_stock": true, "min_price": 3.5, "link": "https://www.nutea.eu/product/20578016/fruit-and-herbal-tea-berry-blossom", "desc": "Discover the perfect harmony of taste and wellness with NuTea’s Fruit and Herbal Tea &#39;Berry Blossom."}, {"id": 17183227, "name": "Green Tea Eight Treasures of Shaolin", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/183-8-standard.jpg", "variants": [{"size": "100g", "price": 3.7, "available": true}, {"size": "200g", "price": 7.0, "available": true}], "in_stock": true, "min_price": 3.7, "link": "https://www.nutea.eu/product/17183227/green-tea-eight-treasures-of-shaolin", "desc": "Eight Treasures of Shaolin green tea is a unique and luxurious blend inspired by the wisdom and bala"}, {"id": 16906015, "name": "Green Tea Magic Garden", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/186-standard.jpg", "variants": [{"size": "100g", "price": 3.5, "available": true}, {"size": "200g", "price": 6.8, "available": true}], "in_stock": true, "min_price": 3.5, "link": "https://www.nutea.eu/product/16906015/green-tea-magic-garden", "desc": "Magic Garden is a premium blend of green tea infused with dried fruits, flowers, and natural herbs. "}, {"id": 20576697, "name": "Green Tea Matcha", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/27997d40376056235352-standard.jpg", "variants": [{"size": "250g", "price": 20.0, "available": true}], "in_stock": true, "min_price": 20.0, "link": "https://www.nutea.eu/product/20576697/green-tea-matcha", "desc": "Elevate your wellness journey with NuTea’s pure Matcha Green Tea. This isn&#39;t just a drink; it&#39;s a ce"}, {"id": 16991452, "name": "Green Tea Pieces of Apricot", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/184-standard.jpg", "variants": [{"size": "100g", "price": 4.0, "available": true}, {"size": "200g", "price": 7.8, "available": true}], "in_stock": true, "min_price": 4.0, "link": "https://www.nutea.eu/product/16991452/green-tea-pieces-of-apricot", "desc": "Green Tea &quot;Ripe Apricot&quot; is a delightful blend of premium green tea leaves and sun-ripened apricot p"}, {"id": 20577160, "name": "Green Tea Pineapple Papaya", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/322-standard.jpg", "variants": [{"size": "100g", "price": 3.3, "available": true}, {"size": "200g", "price": 6.5, "available": true}], "in_stock": true, "min_price": 3.3, "link": "https://www.nutea.eu/product/20577160/green-tea-pineapple-papaya", "desc": "Escape to the tropics with NuTea’s Green Tea Pineapple Papaya. This vibrant and wholesome blend is t"}, {"id": 16905988, "name": "Green Tea Snails and Mango", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/190-standard.jpg", "variants": [{"size": "100g", "price": 3.5, "available": true}, {"size": "200g", "price": 6.8, "available": true}], "in_stock": true, "min_price": 3.5, "link": "https://www.nutea.eu/product/16905988/green-tea-snails-and-mango", "desc": "Green Tea with Snails and Mango is an exotic blend that combines premium green tea leaves with the n"}, {"id": 17043202, "name": "Green Tea Soursop", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/204-standard.jpg", "variants": [{"size": "100g", "price": 3.8, "available": true}, {"size": "200g", "price": 7.5, "available": true}], "in_stock": true, "min_price": 3.8, "link": "https://www.nutea.eu/product/17043202/green-tea-soursop", "desc": "Green Tea with Soursop is a unique blend that combines the light, grassy notes of premium green tea "}, {"id": 20577303, "name": "Green Tea Soursop and Maracuja", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/324-standard.jpg", "variants": [{"size": "100g", "price": 3.5, "available": true}, {"size": "200g", "price": 6.89, "available": true}], "in_stock": true, "min_price": 3.5, "link": "https://www.nutea.eu/product/20577303/green-tea-soursop-and-maracuja", "desc": "Embark on an exotic journey with NuTea’s Gunpowder Green Tea Soursop & Maracuja. This premium, large"}, {"id": 16906001, "name": "Green Tea White Pearl of Fujiyama", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/185-standard.jpg", "variants": [{"size": "100g", "price": 3.5, "available": true}, {"size": "200g", "price": 6.8, "available": true}], "in_stock": true, "min_price": 3.5, "link": "https://www.nutea.eu/product/16906001/green-tea-white-pearl-of-fujiyama", "desc": "The “White Pearl of Fujiyama” is an exquisite green tea blend, inspired by the pristine beauty of Ja"}, {"id": 16906026, "name": "Herbal Tea Alpine Meadow", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/e787b4e2fde12183032f-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": true}, {"size": "200g", "price": 5.8, "available": true}], "in_stock": true, "min_price": 3.0, "link": "https://www.nutea.eu/product/16906026/herbal-tea-alpine-meadow", "desc": "The “Alpine Meadow” herbal tea is a delightful medley of natural herbs, flowers, and dried fruits th"}, {"id": 20577972, "name": "Herbal Tea Male Strength", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/200-standard.jpg", "variants": [{"size": "100g", "price": 3.55, "available": true}, {"size": "200g", "price": 6.9, "available": true}], "in_stock": true, "min_price": 3.55, "link": "https://www.nutea.eu/product/20577972/herbal-tea-male-strength", "desc": "Unlock your full potential with NuTea’s Organic Herbal Tea ‘Male Strength.’ This meticulously crafte"}, {"id": 20578185, "name": "Herbal Tea Sobich", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/204-2-standard.jpg", "variants": [{"size": "100g", "price": 5.0, "available": true}], "in_stock": true, "min_price": 5.0, "link": "https://www.nutea.eu/product/20578185/herbal-tea-sobich", "desc": "Experience pure comfort with NuTea’s Herbal Tea ‘Sobich’—a truly wholesome and inviting blend that f"}, {"id": 20577409, "name": "Linden Tea", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/330-standard.jpg", "variants": [{"size": "200g", "price": 2.5, "available": true}], "in_stock": true, "min_price": 2.5, "link": "https://www.nutea.eu/product/20577409/linden-tea", "desc": "Embrace the quiet comfort of NuTea’s pure Linden Tea (Tilia). Sourced from the fragrant blossoms of "}, {"id": 20577918, "name": "Oolong Strawberry and Raspberry", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/201-standard-sqjfjn.jpg", "variants": [{"size": "100g", "price": 4.2, "available": true}, {"size": "200g", "price": 8.0, "available": true}], "in_stock": true, "min_price": 4.2, "link": "https://www.nutea.eu/product/20577918/oolong-strawberry-and-raspberry", "desc": "Experience the perfect balance of tea craftsmanship and pure indulgence with NuTea’s Oolong Strawber"}, {"id": 16991685, "name": "Rooibos Tea Classic", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/195-standard.jpg", "variants": [{"size": "100g", "price": 4.0, "available": true}, {"size": "200g", "price": 7.8, "available": true}], "in_stock": true, "min_price": 4.0, "link": "https://www.nutea.eu/product/16991685/rooibos-tea-classic", "desc": "Rooibos Tea &quot;Classic&quot; is a caffeine-free herbal tea made from the fine leaves of the South African R"}, {"id": 20576897, "name": "Rooibos Tea Irish Whiskey", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/549210e0a600e267e5a7-standard.jpg", "variants": [{"size": "100g", "price": 3.5, "available": true}, {"size": "200g", "price": 6.8, "available": true}], "in_stock": true, "min_price": 3.5, "link": "https://www.nutea.eu/product/20576897/rooibos-tea-irish-whiskey", "desc": "Indulge in the comforting embrace of NuTea’s Rooibos Irish Whiskey Tea. This blend is a celebration "}, {"id": 16991831, "name": "Rooibos Tea Raspbarry Yogurt", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/191-standard.jpg", "variants": [{"size": "100g", "price": 4.5, "available": true}, {"size": "200g", "price": 8.8, "available": true}], "in_stock": true, "min_price": 4.5, "link": "https://www.nutea.eu/product/16991831/rooibos-tea-raspbarry-yogurt", "desc": "Rooibos &quot;Raspberry&quot; is a delightful caffeine-free herbal tea blend that combines the smooth, earthy "}, {"id": 20578084, "name": "Shu & Sheng Puerh Mix", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/823279ce3eaeac418f44-standard.jpg", "variants": [{"size": "100g", "price": 10.0, "available": true}], "in_stock": true, "min_price": 10.0, "link": "https://www.nutea.eu/product/20578084/shu-sheng-puerh-mix", "desc": "Embrace the tradition of ancient Chinese wellness with NuTea’s Shu Puerh Portion Pressed tea. This c"}, {"id": 20577469, "name": "Strawberry Tea Cream", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/325-standard.jpg", "variants": [{"size": "100g", "price": 3.1, "available": true}, {"size": "200g", "price": 6.0, "available": true}], "in_stock": true, "min_price": 3.1, "link": "https://www.nutea.eu/product/20577469/strawberry-tea-cream", "desc": "Indulge in a truly decadent and wholesome treat with NuTea’s Strawberry Tea with Cream. This luxurio"}, {"id": 16991715, "name": "Tea Fashionable Fruit", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/193-standard.jpg", "variants": [{"size": "100g", "price": 3.5, "available": true}, {"size": "200g", "price": 6.8, "available": true}], "in_stock": true, "min_price": 3.5, "link": "https://www.nutea.eu/product/16991715/tea-fashionable-fruit", "desc": "“Trendy Fruit Tea” is a vibrant and flavorful blend of dried fruits and flowers, designed to offer a"}, {"id": 20577798, "name": "Temple of Heaven with Jasmine Tea", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/320-standard.jpg", "variants": [{"size": "100g", "price": 3.5, "available": true}, {"size": "200g", "price": 6.8, "available": true}], "in_stock": true, "min_price": 3.5, "link": "https://www.nutea.eu/product/20577798/temple-of-heaven-with-jasmine-tea", "desc": "Temple of Heaven with Jasmine is a delicate and fragrant green tea infused with the enchanting aroma"}, {"id": 16905889, "name": "Banana Chips", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/57-6-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "150g", "price": 4.5, "available": false}, {"size": "200g", "price": 6.0, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/16905889/banana-chips", "desc": "Crispy, Delicious, and Nutritious Banana chips are thinly sliced bananas that are fried or baked unt"}, {"id": 20630799, "name": "Candied Cantaloupe", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/50-4-standard.jpg", "variants": [{"size": "100g", "price": 6.0, "available": false}, {"size": "200g", "price": 11.0, "available": false}], "in_stock": false, "min_price": 6.0, "link": "https://www.nutea.eu/product/20630799/candied-cantaloupe", "desc": "Treat yourself to the fragrant sweetness of NuTea’s Premium Candied Cantaloupe Melon. This sweet and"}, {"id": 20630313, "name": "Candied Cherries", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/130-5-standard.jpg", "variants": [{"size": "100g", "price": 5.0, "available": false}, {"size": "200g", "price": 10.0, "available": false}], "in_stock": false, "min_price": 5.0, "link": "https://www.nutea.eu/product/20630313/candied-cherries", "desc": "Indulge in the exquisite flavour and luxurious texture of NuTea’s Candied Cherries. This gourmet del"}, {"id": 20630733, "name": "Candied Pears", "category": "Dry Fruits", "image": NaN, "variants": [{"size": "100g", "price": 5.0, "available": false}, {"size": "200g", "price": 9.0, "available": false}], "in_stock": false, "min_price": 5.0, "link": "https://www.nutea.eu/product/20630733/candied-pears", "desc": "Indulge in the luscious sweetness and tender texture of NuTea’s Premium Candied Pears. This sweet an"}, {"id": 17097528, "name": "Candied Pineapple Chunks", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/19-4-standard.jpg", "variants": [{"size": "100g", "price": 2.0, "available": false}, {"size": "200g", "price": 4.0, "available": false}], "in_stock": false, "min_price": 2.0, "link": "https://www.nutea.eu/product/17097528/candied-pineapple-chunks", "desc": "Candied Pineapple Chunks are a delightful treat made from fresh, tropical pineapple pieces that are "}, {"id": 20631743, "name": "Candied Pomelo", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/47-4-standard.jpg", "variants": [{"size": "100g", "price": 4.0, "available": false}, {"size": "200g", "price": 8.0, "available": false}], "in_stock": false, "min_price": 4.0, "link": "https://www.nutea.eu/product/20631743/candied-pomelo", "desc": "Savour the deliciously aromatic and sweet indulgence of NuTea’s Candied Pomelo (Pummelo). This delig"}, {"id": 17065800, "name": "Dried Apricots", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/46-1-standard.jpg", "variants": [{"size": "100g", "price": 1.5, "available": false}, {"size": "200g", "price": 3.0, "available": false}], "in_stock": false, "min_price": 1.5, "link": "https://www.nutea.eu/product/17065800/dried-apricots", "desc": "Dried Apricots are naturally sweet and tangy fruits that have been dehydrated to preserve their nutr"}, {"id": 16905842, "name": "Dried Banana", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/62-7-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "200g", "price": 5.0, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/16905842/dried-banana", "desc": "A Sweet and Healthy Snack Dry bananas are naturally dehydrated bananas, retaining their sweetness an"}, {"id": 20631431, "name": "Dried Blueberries", "category": "Dry Fruits", "image": NaN, "variants": [{"size": "100g", "price": 7.0, "available": false}, {"size": "200g", "price": 13.0, "available": false}], "in_stock": false, "min_price": 7.0, "link": "https://www.nutea.eu/product/20631431/dried-blueberries", "desc": "Enjoy the intense, sweet-tart flavour and phenomenal health benefits of NuTea’s Premium Dried Bluebe"}, {"id": 20631414, "name": "Dried Cherries", "category": "Dry Fruits", "image": NaN, "variants": [{"size": "100g", "price": 5.0, "available": false}, {"size": "200g", "price": 10.0, "available": false}], "in_stock": false, "min_price": 5.0, "link": "https://www.nutea.eu/product/20631414/dried-cherries", "desc": "Indulge in the sweet, delicate flavour and naturally chewy texture of NuTea’s Premium Dried Cherries"}, {"id": 17065769, "name": "Dried Coconut Cubes", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/18-4-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "200g", "price": 5.8, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/17065769/dried-coconut-cubes", "desc": "Dry Coconut Cubes are small, bite-sized pieces of dehydrated coconut meat. They have a slightly swee"}, {"id": 20630854, "name": "Dried Cornel Berries", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/151-1-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "200g", "price": 6.0, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/20630854/dried-cornel-berries", "desc": "Discover the unique taste and incredible health benefits of NuTea’s Dried Dogwood Berries. This exce"}, {"id": 17019445, "name": "Dried Cranberries", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/44-7-standard.jpg", "variants": [{"size": "100g", "price": 2.2, "available": false}, {"size": "150g", "price": 3.2, "available": false}, {"size": "200g", "price": 4.2, "available": false}], "in_stock": false, "min_price": 2.2, "link": "https://www.nutea.eu/product/17019445/dried-cranberries", "desc": "Enjoy the vibrant flavor and nutrition of Dried Cranberries, a sweet and tangy snack that’s perfect "}, {"id": 20631820, "name": "Dried Dragon Fruit", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/135-3-standard.jpg", "variants": [{"size": "100g", "price": 6.0, "available": false}, {"size": "200g", "price": 12.0, "available": false}], "in_stock": false, "min_price": 6.0, "link": "https://www.nutea.eu/product/20631820/dried-dragon-fruit", "desc": "Discover the stunning visual appeal and light, delicious flavour of NuTea’s Premium Dried Dragon Fru"}, {"id": 20631266, "name": "Dried Figs", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/157-5-standard.jpg", "variants": [{"size": "100g", "price": 6.0, "available": false}, {"size": "200g", "price": 11.0, "available": false}], "in_stock": false, "min_price": 6.0, "link": "https://www.nutea.eu/product/20631266/dried-figs", "desc": "Indulge in the sweet, delicate flavour and unique texture of NuTea’s Premium Dried Figs. Revered sin"}, {"id": 20631673, "name": "Dried Guava", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/133-4-standard.jpg", "variants": [{"size": "100g", "price": 6.0, "available": false}, {"size": "200g", "price": 11.0, "available": false}], "in_stock": false, "min_price": 6.0, "link": "https://www.nutea.eu/product/20631673/dried-guava", "desc": "Discover the luscious, tropical flavour of NuTea’s Natural Dried Guava. This delicious and aromatic "}, {"id": 20631708, "name": "Dried Jackfruit", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/132-2-standard.jpg", "variants": [{"size": "100g", "price": 5.0, "available": false}, {"size": "200g", "price": 10.0, "available": false}], "in_stock": false, "min_price": 5.0, "link": "https://www.nutea.eu/product/20631708/dried-jackfruit", "desc": "Dive into the tropical flavour of NuTea’s Natural Dried Jackfruit. This exotic product is crafted fr"}, {"id": 16905827, "name": "Dried Kiwi", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/17-4-standard-ddy6vt.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "200g", "price": 6.0, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/16905827/dried-kiwi", "desc": "A Perfect Blend of Taste and Nutrition Dry Kiwi, made from fresh kiwi fruit, is a delicious and heal"}, {"id": 16905877, "name": "Dried Mango", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/51-1-1-standard.jpg", "variants": [{"size": "200g", "price": 4.5, "available": false}], "in_stock": false, "min_price": 4.5, "link": "https://www.nutea.eu/product/16905877/dried-mango", "desc": "A Sweet and Tangy Treat Dry Mango, made from dehydrated mango slices, is a delightful snack that pre"}, {"id": 17077529, "name": "Dried Melon Braid", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/54-5-standard.jpg", "variants": [{"size": "200g", "price": 2.9, "available": false}], "in_stock": false, "min_price": 2.9, "link": "https://www.nutea.eu/product/17077529/dried-melon-braid", "desc": "Dried Melon Braid is a unique and flavorful delicacy made from carefully sliced and sun-dried melon,"}, {"id": 17015662, "name": "Dried Papaya", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/49-1-standard.jpg", "variants": [{"size": "250g", "price": 6.0, "available": false}], "in_stock": false, "min_price": 6.0, "link": "https://www.nutea.eu/product/17015662/dried-papaya", "desc": "Indulge in the exotic sweetness of Dried Papaya, a naturally delicious snack crafted from ripe tropi"}, {"id": 17015408, "name": "Dried Passion Fruit", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/48-20-d0-bc-d0-b0-d1-80-d0-b0-d0-ba-d1-83-d1-8f-20-3-standard.jpg", "variants": [{"size": "250g", "price": 8.0, "available": false}], "in_stock": false, "min_price": 8.0, "link": "https://www.nutea.eu/product/17015408/dried-passion-fruit", "desc": "Delight in the natural goodness of Dried Passion Fruit, a sweet and tangy treat packed with essentia"}, {"id": 17065836, "name": "Dried Peaches", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/45-5-standard.jpg", "variants": [{"size": "100g", "price": 3.5, "available": false}, {"size": "200g", "price": 7.0, "available": false}], "in_stock": false, "min_price": 3.5, "link": "https://www.nutea.eu/product/17065836/dried-peaches", "desc": "Dried Peaches are a naturally sweet and chewy snack made by carefully dehydrating ripe, juicy peache"}, {"id": 16905896, "name": "Dried Persimmon", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/22-20-d1-85-d1-83-d1-80-d0-bc-d0-b0-20-4-standard.jpg", "variants": [{"size": "100g", "price": 6.0, "available": false}, {"size": "200g", "price": 12.0, "available": false}], "in_stock": false, "min_price": 6.0, "link": "https://www.nutea.eu/product/16905896/dried-persimmon", "desc": "A Sweet and Chewy Delight Dry persimmon is made by dehydrating fresh persimmons, preserving its natu"}, {"id": 16905849, "name": "Dried Pineapple", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/16-4-standard.jpg", "variants": [{"size": "200g", "price": 8.0, "available": false}], "in_stock": false, "min_price": 8.0, "link": "https://www.nutea.eu/product/16905849/dried-pineapple", "desc": "Dry Pineapple, made by dehydrating fresh pineapple slices, is a chewy and flavorful snack that retai"}, {"id": 17098636, "name": "Dried Pumpkin", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/168-6-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "200g", "price": 6.0, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/17098636/dried-pumpkin", "desc": "Dried pumpkin is made from fresh pumpkin slices that are carefully dried to preserve their natural s"}, {"id": 17077111, "name": "Dried Strawberries", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/23-3-standard.jpg", "variants": [{"size": "100g", "price": 4.0, "available": false}, {"size": "200g", "price": 8.0, "available": false}], "in_stock": false, "min_price": 4.0, "link": "https://www.nutea.eu/product/17077111/dried-strawberries", "desc": "Dried Strawberries are a naturally sweet and chewy treat made from fresh, ripe strawberries. Careful"}, {"id": 17077199, "name": "Dried Sugared Kumquats", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/53-20-d0-ba-d1-83-d0-bc-d0-ba-d0-b2-d0-b0-d1-82-20-20-6-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "200g", "price": 6.0, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/17077199/dried-sugared-kumquats", "desc": "Dried Sugared Kumquats are a unique and delightful snack made by drying and lightly sugaring fresh k"}, {"id": 17077368, "name": "Figs Coated in Rice Flour", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/55-6-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "200g", "price": 5.5, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/17077368/figs-coated-in-rice-flour", "desc": "Figs coated in rice flour are a delightful combination of nature’s sweetness and an earthy touch of "}, {"id": 18325039, "name": "Fruit Marmalade Mix", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/13-20-d0-bc-d0-b0-d1-80-d0-bc-d0-b5-d0-bb-d0-b0-d0-b4-20-d0-bc-d1-96-d0-ba-d1-81-20-6-standard.jpg", "variants": [{"size": "", "price": 1.99, "available": false}], "in_stock": false, "min_price": 1.99, "link": "https://www.nutea.eu/product/18325039/fruit-marmalade-mix", "desc": "Fruit Marmalade Mix – A Delightful Burst of Fruity Goodness! Indulge in the delicious taste of Fruit"}, {"id": 20631540, "name": "Goji Berries", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/150-2-standard.jpg", "variants": [{"size": "100g", "price": 5.0, "available": false}, {"size": "200g", "price": 10.0, "available": false}], "in_stock": false, "min_price": 5.0, "link": "https://www.nutea.eu/product/20631540/goji-berries", "desc": "Tap into the ancient power of nature with NuTea’s Premium Goji Berries. These small, bright red or o"}, {"id": 17018166, "name": "Golden Raisins (Kishmish)", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/40-20-d1-80-d0-be-d0-b4-d0-b7-d0-b8-d0-bd-d0-ba-d0-b8-20-d0-b3-d0-be-d0-bb-d0-b4-d0-b5-d0-bd-20-4-standard.jpg", "variants": [{"size": "100g", "price": 2.0, "available": false}], "in_stock": false, "min_price": 2.0, "link": "https://www.nutea.eu/product/17018166/golden-raisins-kishmish", "desc": "Golden Raisins (Kishmish) are naturally dried grapes that pack a sweet, tangy flavor in every bite. "}, {"id": 17077297, "name": "Mango Marmalade", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/14-20-d0-bc-d0-b0-d1-80-d0-bc-d0-b5-d0-bb-d0-b0-d0-b4-20-d0-bc-d0-b0-d0-bd-d0-b3-d0-be-20-6-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "200g", "price": 6.0, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/17077297/mango-marmalade", "desc": "Mango Marmalade is a delightful treat crafted from the rich, tropical flavor of ripe mangoes. This s"}, {"id": 17017122, "name": "Medjool Dates", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/65-5-1-standard.jpg", "variants": [{"size": "200g", "price": 5.2, "available": false}], "in_stock": false, "min_price": 5.2, "link": "https://www.nutea.eu/product/17017122/medjool-dates", "desc": "Medjool Dates are large, soft, and naturally sweet dried fruits known as “nature’s candy.” With thei"}, {"id": 20631338, "name": "Mixed Candied Cubes", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/19-4-standard-skt9iq.jpg", "variants": [{"size": "100g", "price": 5.0, "available": false}, {"size": "200g", "price": 9.0, "available": false}], "in_stock": false, "min_price": 5.0, "link": "https://www.nutea.eu/product/20631338/mixed-candied-cubes", "desc": "Add a burst of colour and sweetness to your baking and snacks with NuTea’s vibrant Mixed Candied Cub"}, {"id": 20630533, "name": "Natural Dried Hibiscus", "category": "Dry Fruits", "image": NaN, "variants": [{"size": "100g", "price": 4.0, "available": false}, {"size": "200g", "price": 8.0, "available": false}], "in_stock": false, "min_price": 4.0, "link": "https://www.nutea.eu/product/20630533/natural-dried-hibiscus", "desc": "Discover the vibrant flavour and profound benefits of NuTea’s Natural Dried Hibiscus. Harvested from"}, {"id": 17042814, "name": "Prunes", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/64-4-1-standard.jpg", "variants": [{"size": "100g", "price": 2.2, "available": false}, {"size": "200g", "price": 4.1, "available": false}], "in_stock": false, "min_price": 2.2, "link": "https://www.nutea.eu/product/17042814/prunes", "desc": "Prunes are dried plums, prized for their natural sweetness, chewy texture, and numerous health benef"}, {"id": 20631504, "name": "Tunisian Dates", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/145-5-standard.jpg", "variants": [{"size": "100g", "price": 5.0, "available": false}, {"size": "200g", "price": 9.0, "available": false}], "in_stock": false, "min_price": 5.0, "link": "https://www.nutea.eu/product/20631504/tunisian-dates", "desc": "Indulge in the refined, exquisite sweetness of NuTea’s Tunisian Dates. This delicacy evokes the atmo"}, {"id": 20630635, "name": "Whole Dried Pears", "category": "Dry Fruits", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/113-2-standard.jpg", "variants": [{"size": "100g", "price": 4.0, "available": false}, {"size": "200g", "price": 8.0, "available": false}], "in_stock": false, "min_price": 4.0, "link": "https://www.nutea.eu/product/20630635/whole-dried-pears", "desc": "Indulge in the pure, unadulterated flavour of NuTea’s Whole Dried Pears. These pears are gently air-"}, {"id": 17160880, "name": "Double Delight Immunity Set", "category": "Gifts & Sets", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/317-4-standard.jpg", "variants": [{"size": "", "price": 14.0, "available": false}], "in_stock": false, "min_price": 14.0, "link": "https://www.nutea.eu/product/17160880/double-delight-immunity-set", "desc": "Maximize your wellness and treat your taste buds with NuTea&#39;s Double Delight Immunity Set. This impr"}, {"id": 17161042, "name": "Wholesome Energy Box", "category": "Gifts & Sets", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/317-6-standard.jpg", "variants": [{"size": "", "price": 16.0, "available": false}], "in_stock": false, "min_price": 16.0, "link": "https://www.nutea.eu/product/17161042/wholesome-energy-box", "desc": "Discover the pure, concentrated flavour and natural goodness of NuTea&#39;s Wholesome Energy Box. This b"}, {"id": 17015867, "name": "Almond Flaked", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/21-3-standard.jpg", "variants": [{"size": "100g", "price": 2.0, "available": false}, {"size": "150g", "price": 3.0, "available": false}], "in_stock": false, "min_price": 2.0, "link": "https://www.nutea.eu/product/17015867/almond-flaked", "desc": "Enjoy the convenience and versatility of Almonds Flaked, perfect for adding a touch of crunch and nu"}, {"id": 17018729, "name": "Almonds Raw", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/12-1-standard.jpg", "variants": [{"size": "100g", "price": 4.0, "available": false}, {"size": "150g", "price": 6.0, "available": false}, {"size": "200g", "price": 8.0, "available": false}], "in_stock": false, "min_price": 4.0, "link": "https://www.nutea.eu/product/17018729/almonds-raw", "desc": "Enjoy the wholesome goodness of Almonds, a premium nut packed with nutrients and natural flavor. The"}, {"id": 20617894, "name": "Almonds Roasted", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/12-2-standard.jpg", "variants": [{"size": "100g", "price": 2.0, "available": false}, {"size": "200g", "price": 3.8, "available": false}], "in_stock": false, "min_price": 2.0, "link": "https://www.nutea.eu/product/20617894/almonds-roasted", "desc": "Indulge in the satisfying crunch and deep, enhanced flavour of NuTea’s Premium Roasted Almonds. By c"}, {"id": 20618018, "name": "Almonds Salted", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/141-5-standard.jpg", "variants": [{"size": "100g", "price": 4.0, "available": false}, {"size": "150g", "price": 6.0, "available": false}, {"size": "200g", "price": 8.0, "available": false}], "in_stock": false, "min_price": 4.0, "link": "https://www.nutea.eu/product/20618018/almonds-salted", "desc": "Satisfy your savoury cravings the healthy way with NuTea’s Premium Salted Almonds. We take the fines"}, {"id": 20618524, "name": "Apricot Kernels", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/12-2-standard-4xqf84.jpg", "variants": [{"size": "250g", "price": 5.0, "available": false}], "in_stock": false, "min_price": 5.0, "link": "https://www.nutea.eu/product/20618524/apricot-kernels", "desc": "Discover the intriguing taste and pure nutritional value of NuTea’s Raw Apricot Kernels (Seeds). Har"}, {"id": 17018907, "name": "Brazil Nuts", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/2-4-standard.jpg", "variants": [{"size": "100g", "price": 2.0, "available": false}, {"size": "150g", "price": 3.0, "available": false}, {"size": "200g", "price": 4.0, "available": false}], "in_stock": false, "min_price": 2.0, "link": "https://www.nutea.eu/product/17018907/brazil-nuts", "desc": "Discover the wholesome goodness of Brazil Nuts, a rich and crunchy snack packed with nutrients. Thes"}, {"id": 17017649, "name": "Cashew Roasted Nuts", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/3-1-3-standard.jpg", "variants": [{"size": "100g", "price": 4.5, "available": false}, {"size": "150g", "price": 6.2, "available": false}, {"size": "200g", "price": 8.5, "available": false}], "in_stock": false, "min_price": 4.5, "link": "https://www.nutea.eu/product/17017649/cashew-roasted-nuts", "desc": "Cashew Roasted Nuts: are a delightful and healthy snack, known for their rich, buttery flavor and sa"}, {"id": 17016067, "name": "Hazelnuts", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/10-20-d0-bb-d1-96-d1-89-d0-b8-d0-bd-d0-b0-20-4-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "200g", "price": 6.0, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/17016067/hazelnuts", "desc": "Hazelnuts are small, round nuts with a creamy texture and a slightly sweet flavor. They are packed w"}, {"id": 20618068, "name": "Macadamia Kernels — 500", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/1-4-standard.jpg", "variants": [{"size": "", "price": 15.0, "available": false}], "in_stock": false, "min_price": 15.0, "link": "https://www.nutea.eu/product/20618068/macadamia-kernels", "desc": "Indulge in the supreme luxury of NuTea’s Premium Macadamia Kernels. Often referred to as the &quot;Queen "}, {"id": 17015943, "name": "Macadamia Peeled", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/8-4-standard-gryxcu.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "200g", "price": 5.9, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/17015943/macadamia-peeled", "desc": "Indulge in the velvety luxury of NuTea’s Premium Peeled Macadamia Nuts. Celebrated as the &quot;Queen of "}, {"id": 17016415, "name": "Pecan Halves", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/7-20-d0-bf-d0-b5-d0-ba-d0-b0-d0-bd-20-d1-87-d0-b8-d1-89-d0-b5-d0-bd-d0-b8-d0-b9-20-2-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "150g", "price": 4.5, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/17016415/pecan-halves", "desc": "Pecan Halves are premium-quality, shelled nuts known for their buttery texture and mildly sweet flav"}, {"id": 17016202, "name": "Pecan Nuts", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/4-20-d0-bf-d0-b5-d0-ba-d0-b0-d0-bd-20-d0-b2-20-d1-88-d0-ba-d0-b0-d1-80-d0-bb-d1-83-d0-bf-d1-96-20-3-standard.jpg", "variants": [{"size": "250g", "price": 7.0, "available": false}], "in_stock": false, "min_price": 7.0, "link": "https://www.nutea.eu/product/17016202/pecan-nuts", "desc": "Pecan Nuts in their natural shell are a premium-quality nut, known for their buttery texture and mil"}, {"id": 17016533, "name": "Pine Nuts", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/37-20-d0-ba-d0-b5-d0-b4-d1-80-d0-be-d0-b2-d1-96-20-d0-b3-d0-be-d1-80-d1-96-d1-88-d0-ba-d0-b8-20-3-standard.jpg", "variants": [{"size": "100g", "price": 4.0, "available": false}, {"size": "150g", "price": 6.0, "available": false}], "in_stock": false, "min_price": 4.0, "link": "https://www.nutea.eu/product/17016533/pine-nuts", "desc": "Pine Nuts are creamy, flavorful seeds harvested from the cones of pine trees. Known for their delica"}, {"id": 17017311, "name": "Pistachios", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/9-20-d1-84-d1-96-d1-81-d1-82-d0-b0-d1-88-d0-ba-d0-b8-20-1-standard.jpg", "variants": [{"size": "100g", "price": 4.0, "available": false}, {"size": "150g", "price": 6.0, "available": false}, {"size": "200g", "price": 8.0, "available": false}], "in_stock": false, "min_price": 4.0, "link": "https://www.nutea.eu/product/17017311/pistachios", "desc": "Pistachios in their natural shell are a crunchy, flavorful, and nutrient-packed snack. Known for the"}, {"id": 20618806, "name": "Pistachios Kernels", "category": "Nuts", "image": NaN, "variants": [{"size": "100g", "price": 8.0, "available": false}, {"size": "150g", "price": 10.0, "available": false}], "in_stock": false, "min_price": 8.0, "link": "https://www.nutea.eu/product/20618806/pistachios-kernels", "desc": "Indulge in the vibrant colour and rich flavour of NuTea’s Premium Shelled Pistachios. Known for thei"}, {"id": 17076979, "name": "Raw Cashew Nuts", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/11-20-d0-ba-d0-b5-d1-88-d1-8c-d1-8e-202-20-4-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "150g", "price": 4.5, "available": false}, {"size": "200g", "price": 6.0, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/17076979/raw-cashew-nuts", "desc": "Raw Cashew Nuts are a wholesome and versatile snack, offering a creamy texture and naturally mild, n"}, {"id": 17017913, "name": "Walnuts", "category": "Nuts", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/5-20-d0-b2-d0-be-d0-bb-d0-be-d1-81-d1-8c-d0-ba-d0-b8-d0-b9-20-d1-87-d0-b8-d1-89-d0-b5-d0-bd-d0-b8-d0-b9-20-4-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "200g", "price": 6.0, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/17017913/walnuts", "desc": "Walnuts are a rich, nutrient-packed nut known for their unique brain-like shape and incredible healt"}, {"id": 17098998, "name": "Churchkhela", "category": "Pastille", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/167-9-standard.jpg", "variants": [{"size": "", "price": 3.0, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/17098998/churchkhela", "desc": "Churchkhela is a sweet, chewy snack with a rich history. This delicacy combines the crunch of whole "}, {"id": 18325080, "name": "Fruit Pastille Bars", "category": "Pastille", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/15-20-d0-bf-d0-b0-d1-81-d1-82-d0-b8-d0-bb-d0-b0-20-4-standard.jpg", "variants": [{"size": "", "price": 1.99, "available": false}], "in_stock": false, "min_price": 1.99, "link": "https://www.nutea.eu/product/18325080/fruit-pastille-bars", "desc": "Experience the pure goodness of Fruit Pastille Bars, crafted from real fruits to bring you a natural"}, {"id": 17098255, "name": "Black Sesame Seeds", "category": "Seeds", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/33-3-standard.jpg", "variants": [{"size": "100g", "price": 2.0, "available": false}, {"size": "200g", "price": 4.0, "available": false}], "in_stock": false, "min_price": 2.0, "link": "https://www.nutea.eu/product/17098255/black-sesame-seeds", "desc": "Black sesame seeds are a powerhouse of nutrition and flavor, known for their nutty taste and subtle "}, {"id": 17097647, "name": "Chia Seeds", "category": "Seeds", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/30-20-d0-bd-d0-b0-d1-81-d1-96-d0-bd-d0-bd-d1-8f-20-d1-87-d1-96-d0-b0-20-2-standard.jpg", "variants": [{"size": "100g", "price": 2.0, "available": false}, {"size": "150g", "price": 3.0, "available": false}, {"size": "200g", "price": 4.0, "available": false}], "in_stock": false, "min_price": 2.0, "link": "https://www.nutea.eu/product/17097647/chia-seeds", "desc": "Chia seeds are tiny, nutrient-rich superfoods derived from the Salvia hispanica plant. These small b"}, {"id": 17098441, "name": "Flaxseeds", "category": "Seeds", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/35-20-d0-bd-d0-b0-d1-81-d1-96-d0-bd-d0-bd-d1-8f-20-d0-bb-d1-8c-d0-be-d0-bd-d1-83-20-3-standard.jpg", "variants": [{"size": "100g", "price": 1.2, "available": false}, {"size": "200g", "price": 2.0, "available": false}], "in_stock": false, "min_price": 1.2, "link": "https://www.nutea.eu/product/17098441/flaxseeds", "desc": "Flaxseeds are nutrient-rich seeds available in golden or brown varieties. Known for their high conte"}, {"id": 20619159, "name": "Poppy Seeds", "category": "Seeds", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/31-2-standard.jpg", "variants": [{"size": "100g", "price": 4.0, "available": false}, {"size": "200g", "price": 6.0, "available": false}], "in_stock": false, "min_price": 4.0, "link": "https://www.nutea.eu/product/20619159/poppy-seeds", "desc": "Unlock rich flavour and exquisite texture with NuTea’s Premium Poppy Seeds. These tiny, oil-rich see"}, {"id": 17019207, "name": "Pumpkin Seeds", "category": "Seeds", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/24-20-d0-bd-d0-b0-d1-81-d1-96-d0-bd-d0-bd-d1-8f-20-d0-b3-d0-b0-d1-80-d0-b1-d1-83-d0-b7-d0-be-d0-b2-d0-b5-20-3-standard.jpg", "variants": [{"size": "100g", "price": 1.8, "available": false}, {"size": "200g", "price": 3.5, "available": false}], "in_stock": false, "min_price": 1.8, "link": "https://www.nutea.eu/product/17019207/pumpkin-seeds", "desc": "Enjoy the wholesome crunch and health benefits of Pumpkin Seeds, a versatile snack loaded with essen"}, {"id": 20618940, "name": "Quinoa Mix (Black, White, and Red)", "category": "Seeds", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/26-2-standard.jpg", "variants": [{"size": "100g", "price": 4.0, "available": false}, {"size": "200g", "price": 6.0, "available": false}], "in_stock": false, "min_price": 4.0, "link": "https://www.nutea.eu/product/20618940/quinoa-mix-black-white-and-red", "desc": "Elevate your meals with NuTea’s Tri-Colour Quinoa Mix (Black, White, and Red). This vibrant blend co"}, {"id": 17098003, "name": "Sesame Seeds", "category": "Seeds", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/34-20-d0-ba-d1-83-d0-bd-d0-b6-d1-83-d1-82-20-d0-b1-d1-96-d0-bb-d0-b8-d0-b9-20-3-standard.jpg", "variants": [{"size": "100g", "price": 2.0, "available": false}, {"size": "150g", "price": 3.0, "available": false}, {"size": "200g", "price": 4.0, "available": false}], "in_stock": false, "min_price": 2.0, "link": "https://www.nutea.eu/product/17098003/sesame-seeds", "desc": "Sesame seeds are small, oval-shaped seeds with a nutty flavor and crunchy texture. Available in vari"}, {"id": 17098809, "name": "Sunflower Seeds", "category": "Seeds", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/36-20-d0-bd-d0-b0-d1-81-d1-96-d0-bd-d0-bd-d1-8f-20-d1-81-d0-be-d0-bd-d1-8f-d1-88-d0-bd-d0-b8-d0-ba-d0-b0-20-4-standard.jpg", "variants": [{"size": "100g", "price": 1.5, "available": false}, {"size": "200g", "price": 2.8, "available": false}], "in_stock": false, "min_price": 1.5, "link": "https://www.nutea.eu/product/17098809/sunflower-seeds", "desc": "Sunflower seeds are small, grayish seeds enclosed in a hard shell. They are a rich source of healthy"}, {"id": 20591700, "name": "Black Tea English Breakfast", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/326-standard.jpg", "variants": [{"size": "100g", "price": 2.5, "available": false}, {"size": "200g", "price": 4.9, "available": false}], "in_stock": false, "min_price": 2.5, "link": "https://www.nutea.eu/product/20591700/black-tea-english-breakfast", "desc": "Embrace the classic tradition with NuTea’s Black Tea English Breakfast. This timeless blend is craft"}, {"id": 20630960, "name": "Blue Jumbo Raisins", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/43-4-standard.jpg", "variants": [{"size": "100g", "price": 5.0, "available": false}, {"size": "200g", "price": 10.0, "available": false}], "in_stock": false, "min_price": 5.0, "link": "https://www.nutea.eu/product/20630960/blue-jumbo-raisins", "desc": "Discover the superior quality and delightful texture of NuTea’s Blue Jumbo Raisins. This premium var"}, {"id": 20630941, "name": "Dark Jumbo Raisins", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/41-4-standard.jpg", "variants": [{"size": "100g", "price": 4.0, "available": false}, {"size": "200g", "price": 8.0, "available": false}], "in_stock": false, "min_price": 4.0, "link": "https://www.nutea.eu/product/20630941/dark-jumbo-raisins", "desc": "Discover the deliciously rich and nutrient-packed snack that is NuTea’s Dark Jumbo Raisins. This exq"}, {"id": 20591750, "name": "Fruit Tea Wild Strawberry & Lemon Zest", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/327-standard.jpg", "variants": [{"size": "100g", "price": 3.0, "available": false}, {"size": "200g", "price": 5.9, "available": false}], "in_stock": false, "min_price": 3.0, "link": "https://www.nutea.eu/product/20591750/fruit-tea-wild-strawberry-lemon-zest", "desc": "Experience the vibrant fusion of tart and sweet with NuTea’s Fruit Tea Wild Strawberry & Lemon Zest."}, {"id": 20591798, "name": "Japanese Green Tea Genmaicha", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/328-standard.jpg", "variants": [{"size": "100g", "price": 9.0, "available": false}, {"size": "200g", "price": 17.5, "available": false}], "in_stock": false, "min_price": 9.0, "link": "https://www.nutea.eu/product/20591798/japanese-green-tea-genmaicha", "desc": "Discover the rustic elegance of NuTea’s Japanese Green Tea Genmaicha. This unique and wholesome blen"}, {"id": 17065849, "name": "Sesame-Coated Peanuts (Sweet)", "category": "Tea", "image": "https://primary.jwwb.nl/public/i/j/y/temp-tzupqiyqlyxbhcxktfdv/20-20-d0-b0-d1-80-d0-b0-d1-85-d0-b8-d1-81-20-d0-b2-20-d0-ba-d1-83-d0-bd-d0-b6-d1-83-d1-82-d1-96-20-4-standard.jpg", "variants": [{"size": "100g", "price": 1.5, "available": false}, {"size": "150g", "price": 2.3, "available": false}, {"size": "200g", "price": 3.0, "available": false}], "in_stock": false, "min_price": 1.5, "link": "https://www.nutea.eu/product/17065849/sesame-coated-peanuts-sweet", "desc": "Sesame-Coated Peanuts are a delightful snack that combines the crunchiness of roasted peanuts with t"}];
+let curCat = 'All', shown = 0;
+const PER = 24;
+let cartN = 0;
+
+function getFiltered() {
+  return PRODUCTS.filter(p => {
+    if (curCat === 'instock') return p.in_stock;
+    if (curCat === 'All') return true;
+    return p.category === curCat;
+  });
+}
+
+function filterCat(cat) {
+  curCat = cat;
+  shown = 0;
+
+  // update filter buttons
+  document.querySelectorAll('.f-btn').forEach(b => {
+    const map = {'All':'All','Tea':'Tea','Nuts':'Nuts','Dry Fruits':'Dry Fruits','Seeds':'Seeds','Pastille':'Pastille','Gifts & Sets':'Gifts','instock':'In Stock'};
+    b.classList.toggle('active', b.textContent.trim() === (map[cat]||cat));
+  });
+
+  // update cat icons
+  document.querySelectorAll('.cat-item').forEach(c => {
+    const lbl = c.querySelector('.cat-label').textContent.trim();
+    const map2 = {'All':'All','Tea':'Tea','Nuts':'Nuts','Dry Fruits':'Dry Fruits','Seeds':'Seeds','Pastille':'Pastille','Gifts':'Gifts & Sets'};
+    c.classList.toggle('active-cat', map2[lbl] === cat || (cat==='All' && lbl==='All'));
+  });
+
+  renderProducts(true);
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}
+
+function renderProducts(reset) {
+  const filtered = getFiltered();
+  const grid = document.getElementById('pgrid');
+  if (reset) { grid.innerHTML = ''; }
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="no-res">No products found</div>';
+    document.getElementById('loadWrap').style.display = 'none';
+    return;
+  }
+
+  const slice = filtered.slice(shown, shown + PER);
+
+  slice.forEach(p => {
+    const fv = p.variants[0];
+    const card = document.createElement('div');
+    card.className = 'pc';
+
+    const badge = p.in_stock
+      ? (p.category === 'Gifts & Sets' ? '<span class="pc-badge" style="background:transparent;color:var(--gold);border:1px solid var(--borderg)">Gift Set</span>' : '')
+      : '<span class="pc-badge oos">Out of Stock</span>';
+
+    const vars = p.variants.map((v,i) =>
+      `<span class="pv${v.available?'':' unavail'}${i===0?' active':''}" data-price="${v.price}" onclick="selVar(this)">${v.size||'Standard'} — €${v.price.toFixed(2)}</span>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="pc-img-wrap">
+        ${badge}
+        <img class="pc-img" src="${p.image}" alt="${p.name}" loading="lazy"
+          onerror="this.style.background='#161616';this.style.height='100%'">
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">${p.category}</div>
+        <div class="pc-name">${p.name}</div>
+        <div class="pc-vars">${vars}</div>
+        <div class="pc-footer">
+          <div class="pc-price" id="pr${p.id}">€${fv.price.toFixed(2)}</div>
+          <button class="btn-add${p.in_stock?'':' oos'}" onclick="${p.in_stock?`addCart(this,${p.id})`:'void(0)'}">
+            ${p.in_stock ? 'Add' : 'Out of Stock'}
+          </button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  shown += slice.length;
+  const loadWrap = document.getElementById('loadWrap');
+  loadWrap.style.display = shown >= filtered.length ? 'none' : 'flex';
+}
+
+function selVar(el) {
+  if (el.classList.contains('unavail')) return;
+  el.closest('.pc-vars').querySelectorAll('.pv').forEach(v => v.classList.remove('active'));
+  el.classList.add('active');
+  const prEl = el.closest('.pc-body').querySelector('.pc-price');
+  if (prEl) prEl.textContent = '€' + parseFloat(el.dataset.price).toFixed(2);
+}
+
+function addCart(btn, id) {
+  cartN++;
+  document.getElementById('cartCount').textContent = cartN;
+  btn.textContent = '✓ Added';
+  btn.classList.add('added');
+  setTimeout(() => { btn.textContent = 'Add'; btn.classList.remove('added'); }, 1800);
+}
+
+function loadMore() { renderProducts(false); }
+
+function ck(v) {
+  localStorage.setItem('nutea_ck', v);
+  document.getElementById('cookie').style.display = 'none';
+}
+
+document.getElementById('hbBtn').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts(true);
+  if (!localStorage.getItem('nutea_ck')) {
+    setTimeout(() => document.getElementById('cookie').classList.add('show'), 1500);
+  }
+});
+</script>
+</body>
+</html>
